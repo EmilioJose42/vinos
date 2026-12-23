@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PRUEBA: quitar la línea siguiente cuando la web sea la definitiva, para que salga en Google -->
+<meta name="robots" content="noindex">
+<title>Vino Mencía J. Carcelén | Comprar</title>
+<meta name="description" content="Vino Mencía J. Carcelén, Ribeira Sacra. 100% Mencía, 13% vol. Pide por WhatsApp.">
+<meta property="og:title" content="Vino Mencía J. Carcelén | Comprar">
+<meta property="og:description" content="Vino Mencía J. Carcelén, Ribeira Sacra. 100% Mencía, 13% vol. Pide por WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/logo-203.webp">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div class="aviso">Envío gratis en pedidos desde <span data-dato="gratis">50 €</span></div>
+<header class="cab"><div class="ancho">
+<a class="marca" href="index.html"><img src="img/logo-203.webp" width="203" height="270" alt="">J. Carcelén<br>Vinos y Aceites</a>
+<nav aria-label="Principal"><ul><li><a href="index.html">Inicio</a></li><li><a href="bodega.html">Bodega</a></li><li><a href="vino.html" aria-current="page">Vino</a></li><li><a href="contacto.html">Contacto</a></li></ul></nav>
+</div></header>
+<main id="contenido">
+<section class="banda"><div class="ancho dos">
+<div class="foto"><img src="img/botella-1200.webp" srcset="img/botella-700.webp 700w, img/botella-1200.webp 1200w" sizes="(max-width:860px) 100vw, 560px" width="1200" height="1600" alt="Botella de Vino Mencía J. Carcelén, Ribeira Sacra"></div>
+<div><h1>Vino Mencía J. Carcelén</h1><p>100% Mencía de la Ribeira Sacra, cultivada en terrazas escarpadas. 13% vol. Ideal con carnes rojas y quesos curados.</p>
+<p class="precio"><span data-dato="precio">10 €</span> <small>por botella</small></p>
+<form id="pedido">
+<div class="cant"><label for="cantidad">Botellas</label><span><button type="button" id="menos" aria-label="Quitar una botella">−</button><input id="cantidad" type="number" inputmode="numeric" min="1" max="120" value="1"><button type="button" id="mas" aria-label="Añadir una botella">+</button></span></div>
+<dl class="cuenta" aria-live="polite"><div><dt>Vino</dt><dd id="t-vino">10 €</dd></div><div><dt>Envío</dt><dd id="t-envio">5 €</dd></div><div class="total"><dt>Total</dt><dd id="t-total">15 €</dd></div></dl>
+<a class="boton" id="pedir" target="_blank" rel="noopener" href="https://wa.me/34661302443?text=Hola%2C%20quiero%20pedir%20Vino%20Menc%C3%ADa%20J.%20Carcel%C3%A9n."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-2.950.77.79-2.880-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.140c-.25-.12-1.460-.72-1.680-.8-.23-.08-.39-.12-.56.13-.16.24-.63.8-.78.960-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.43.25-.4.720-1.340.08-.16.04-.3-.02-.42l-.76-1.830c-.2-.48-.4-.41-.56-.42h-.47c-.16 0-.43.06-.65.3-.23.25-.86.840-.86 2.050 0 1.200.88 2.370 1 2.530.12.17 1.730 2.640 4.200 3.700 1.560.67 2.170.73 2.950.61.47-.07 1.460-.6 1.670-1.170.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.28Z"/></svg>Pedir por WhatsApp</a>
+<p class="nota">Se abrirá WhatsApp con el pedido ya escrito. Acordamos contigo el pago y la entrega antes de cobrarte nada. Solo para mayores de 18 años. <a href="condiciones.html">Condiciones de compra</a></p>
+</form></div>
+</div></section>
+</main>
+<footer class="pie"><div class="ancho">
+<div><h2>J. Carcelén Vinos y Aceites</h2><p>Calle Mayor 46, 02500 Tobarra (Albacete)<br><a href="tel:+34661302443">+34 661 302 443</a><br><a href="mailto:zonaverde2010@hotmail.com">zonaverde2010@hotmail.com</a></p></div>
+<div><h2>La web</h2><ul><li><a href="bodega.html">Bodega</a></li><li><a href="vino.html">Vino Mencía</a></li><li><a href="contacto.html">Contacto y preguntas</a></li></ul></div>
+<div><h2>Información legal</h2><ul><li><a href="condiciones.html">Condiciones de compra</a></li><li><a href="privacidad.html">Privacidad y cookies</a></li><li><a href="aviso-legal.html">Aviso legal</a></li></ul></div>
+<p class="fin">© 2026 J. Carcelén Vinos y Aceites. Venta solo a mayores de 18 años. Disfruta del vino con moderación.</p>
+</div></footer>
+<script src="datos.js"></script>
+<script src="pedido.js"></script>
+</body>
+</html>
