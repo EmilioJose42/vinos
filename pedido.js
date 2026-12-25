@@ -30,4 +30,21 @@
     form.addEventListener("submit", e => { e.preventDefault(); campo.value = cantidad(); calcular(); });
     calcular();
   }
+
+  // Datos del vino para Google (usa el precio de datos.js)
+  if (form) {
+    const web = "https://jcarcelenvinosyaceites.es/";
+    const ficha = document.createElement("script");
+    ficha.type = "application/ld+json";
+    ficha.textContent = JSON.stringify({
+      "@context": "https://schema.org", "@type": "Product",
+      name: "Vino Mencía J. Carcelén",
+      description: "Vino tinto 100% Mencía de la Ribeira Sacra, 13% vol.",
+      image: web + "img/botella-1200.webp",
+      brand: { "@type": "Brand", name: "J. Carcelén" },
+      offers: { "@type": "Offer", url: web + "vino", price: DATOS.precio.toFixed(2), priceCurrency: "EUR",
+        availability: "https://schema.org/InStock", seller: { "@type": "Organization", name: "J. Carcelén Vinos y Aceites" } }
+    });
+    document.head.append(ficha);
+  }
 }
