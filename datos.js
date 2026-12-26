@@ -3,7 +3,7 @@
 const DATOS = {
   precio: 10,            // euros por botella
   precioCaja: 85.95,     // euros por caja
-  botellasPorCaja: 0,    // cuántas botellas trae la caja (con 0 no se muestra)
+  botellasPorCaja: 12,   // cuántas botellas trae la caja
   envio: 5,              // gastos de envío en euros
   envioGratisDesde: 50,  // envío gratis a partir de este importe
   whatsapp: "34661302443" // prefijo del país + número, sin espacios
