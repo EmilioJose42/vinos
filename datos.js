@@ -6,7 +6,8 @@ const DATOS = {
   botellasPorCaja: 12,   // cuántas botellas trae la caja
   envio: 5,              // gastos de envío en euros
   envioGratisDesde: 50,  // envío gratis a partir de este importe
-  // Enlaces de pago de Stripe. OJO: si cambias un precio aquí, cámbialo también en Stripe.
+  // Enlaces de pago de reserva (solo se usan si falla el pago normal).
+  // Si cambias un precio aquí, cámbialo también en estos enlaces de Stripe.
   pagoBotellaConEnvio: "https://buy.stripe.com/cNi7sM8KpbGi95K6QL3gk00",
   pagoBotellaEnvioGratis: "https://buy.stripe.com/cNi7sMf8NaCe2Hmgrl3gk03",
   pagoCaja: "https://buy.stripe.com/7sY8wQgcR6lYdm0fnh3gk01",

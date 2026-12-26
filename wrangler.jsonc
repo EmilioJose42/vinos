@@ -1,0 +1,15 @@
+{
+  // Configuración de Cloudflare. La clave de Stripe NO va aquí:
+  // se guarda en Cloudflare como secreto con el nombre STRIPE_KEY.
+  "name": "vinos",
+  "main": "servidor/pagos.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true }
+}

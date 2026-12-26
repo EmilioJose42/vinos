@@ -19,6 +19,7 @@
     const boton = document.getElementById("pedir");
     const cantidad = () => Math.min(120, Math.max(1, Math.round(Number(campo.value)) || 1));
     const esCaja = () => form.elements.formato.value === "caja";
+    let pagoExacto = false; // true cuando el servidor puede crear el pago con la cantidad elegida
     const calcular = () => {
       const n = cantidad();
       const caja = esCaja();
@@ -37,7 +38,7 @@
       pagar.href = caja ? DATOS.pagoCaja : envio ? DATOS.pagoBotellaConEnvio : DATOS.pagoBotellaEnvioGratis;
       document.getElementById("mejor-caja").hidden = !mejorCaja;
       const aviso = document.getElementById("aviso-cantidad");
-      aviso.hidden = mejorCaja || n === inicial;
+      aviso.hidden = pagoExacto || mejorCaja || n === inicial;
       aviso.textContent = `Al pagar con tarjeta, cambia la cantidad a ${n} en la página de pago (pulsa «Cant. ${inicial}»).`;
       const unidad = caja ? "caja" : "botella";
       const cuantas = n + " " + unidad + (n === 1 ? "" : "s") + (caja && nBot ? ` (de ${nBot} botellas)` : "");
@@ -51,6 +52,30 @@
     form.addEventListener("submit", e => { e.preventDefault(); campo.value = cantidad(); calcular(); });
     form.querySelectorAll("[name=formato]").forEach(r => r.addEventListener("change", () => { campo.value = 1; calcular(); }));
     document.getElementById("elegir-caja").addEventListener("click", () => { form.elements.formato.value = "caja"; campo.value = 1; calcular(); });
+    const botonPagar = document.getElementById("pagar");
+    fetch("/api/pagar").then(r => r.json()).then(r => { pagoExacto = r.activo === true; calcular(); }).catch(() => {});
+    botonPagar.addEventListener("click", async e => {
+      if (!pagoExacto) return; // sigue el enlace de pago normal
+      e.preventDefault();
+      if (botonPagar.dataset.ocupado) return;
+      botonPagar.dataset.ocupado = "1";
+      botonPagar.textContent = "Abriendo el pago…";
+      try {
+        const r = await fetch("/api/pagar", { method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ formato: form.elements.formato.value, cantidad: cantidad() }) });
+        const { url } = await r.json();
+        if (!r.ok || !url) throw new Error();
+        location.href = url;
+      } catch {
+        // Si algo falla, se usa el enlace normal y se avisa si hay que cambiar la cantidad
+        pagoExacto = false;
+        calcular();
+        delete botonPagar.dataset.ocupado;
+        botonPagar.textContent = "Pagar con tarjeta";
+        if (document.getElementById("aviso-cantidad").hidden) location.href = botonPagar.href;
+      }
+    });
+    window.addEventListener("pageshow", () => { delete botonPagar.dataset.ocupado; botonPagar.textContent = "Pagar con tarjeta"; });
     if (location.hash === "#caja") form.elements.formato.value = "caja";
     calcular();
   }
