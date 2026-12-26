@@ -34,11 +34,20 @@ nav a:hover,nav a[aria-current]{border-color:var(--vino);color:var(--vino)}
 .rasgos{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;list-style:none;margin:44px 0 0;padding:0}
 .rasgos img{width:68px;height:68px;margin-bottom:14px}
 .rasgos p,.suave{color:var(--gris)}
-.foto{background:#d5d9dd}.foto img{width:100%;max-height:640px;object-fit:contain}
+[hidden]{display:none!important}
+.foto{background:#fff}.foto img{width:100%;max-height:640px;object-fit:contain}
 .cifras{display:flex;gap:16px 56px;flex-wrap:wrap;margin:28px 0 0}
 .cifras div{display:flex;flex-direction:column-reverse}
 .cifras dd{margin:0;font:700 44px/1.1 Roboto,sans-serif;color:var(--vino)}.cifras dt{color:var(--gris)}
 .precio{font:700 40px/1 Roboto,sans-serif;color:var(--vino);margin:0 0 20px}.precio small{font:400 16px "Work Sans",sans-serif;color:var(--gris)}
+.formato{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:24px 0 0;padding:0;border:0}
+.formato legend{font-weight:600;padding:0 0 8px}
+.formato label{position:relative;cursor:pointer}
+.formato input{position:absolute;opacity:0;inset:0}
+.formato label>span{display:grid;height:100%;padding:12px 16px;border:1px solid #8d8284;border-radius:3px}
+.formato label>span>span{font:700 24px/1.3 Roboto,sans-serif;color:var(--vino)}
+.formato input:checked+span{border-color:var(--vino);box-shadow:inset 0 0 0 2px var(--vino)}
+.formato input:focus-visible+span{outline:3px solid #c98a2b;outline-offset:3px}
 .cant{display:flex;align-items:center;gap:14px;margin:26px 0 20px;font-weight:600}
 .cant span{display:flex;border:1px solid #8d8284;border-radius:3px}
 .cant button,.cant input{height:48px;border:0;background:none;color:inherit;font:600 18px "Work Sans",sans-serif;text-align:center}
