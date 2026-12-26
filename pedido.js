@@ -29,6 +29,16 @@
       document.getElementById("t-vino").textContent = euros(vino);
       document.getElementById("t-envio").textContent = envio ? euros(envio) : "Gratis";
       document.getElementById("t-total").textContent = euros(vino + envio);
+      // Pago con tarjeta: cada enlace de Stripe empieza con una cantidad distinta
+      const mejorCaja = !caja && vino > DATOS.precioCaja;
+      const inicial = !caja && !envio ? Math.ceil(DATOS.envioGratisDesde / DATOS.precio) : 1;
+      const pagar = document.getElementById("pagar");
+      pagar.hidden = mejorCaja;
+      pagar.href = caja ? DATOS.pagoCaja : envio ? DATOS.pagoBotellaConEnvio : DATOS.pagoBotellaEnvioGratis;
+      document.getElementById("mejor-caja").hidden = !mejorCaja;
+      const aviso = document.getElementById("aviso-cantidad");
+      aviso.hidden = mejorCaja || n === inicial;
+      aviso.textContent = `Al pagar con tarjeta, cambia la cantidad a ${n} en la página de pago (pulsa «Cant. ${inicial}»).`;
       const unidad = caja ? "caja" : "botella";
       const cuantas = n + " " + unidad + (n === 1 ? "" : "s") + (caja && nBot ? ` (de ${nBot} botellas)` : "");
       boton.href = enlace(`Hola, quiero pedir ${cuantas} de Vino Mencía J. Carcelén.\nVino: ${euros(vino)}\nEnvío: ${envio ? euros(envio) : "gratis"}\nTotal: ${euros(vino + envio)}\n\n¿Cómo hacemos el pago y la entrega?`);
@@ -40,6 +50,7 @@
     campo.addEventListener("change", () => { campo.value = cantidad(); calcular(); });
     form.addEventListener("submit", e => { e.preventDefault(); campo.value = cantidad(); calcular(); });
     form.querySelectorAll("[name=formato]").forEach(r => r.addEventListener("change", () => { campo.value = 1; calcular(); }));
+    document.getElementById("elegir-caja").addEventListener("click", () => { form.elements.formato.value = "caja"; campo.value = 1; calcular(); });
     if (location.hash === "#caja") form.elements.formato.value = "caja";
     calcular();
   }

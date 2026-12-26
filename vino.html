@@ -6,9 +6,9 @@
 <!-- PRUEBA: quitar la línea siguiente cuando la web sea la definitiva, para que salga en Google -->
 <meta name="robots" content="noindex">
 <title>Comprar vino Mencía Ribeira Sacra | J. Carcelén</title>
-<meta name="description" content="Compra vino Mencía J. Carcelén, de la Ribeira Sacra: tinto 100% Mencía, 13% vol. Pedido directo por WhatsApp y envío a España.">
+<meta name="description" content="Compra vino Mencía J. Carcelén, de la Ribeira Sacra: tinto 100% Mencía, 13% vol. Paga con tarjeta o pide por WhatsApp. Envío a España.">
 <meta property="og:title" content="Comprar vino Mencía Ribeira Sacra | J. Carcelén">
-<meta property="og:description" content="Compra vino Mencía J. Carcelén, de la Ribeira Sacra: tinto 100% Mencía, 13% vol. Pedido directo por WhatsApp y envío a España.">
+<meta property="og:description" content="Compra vino Mencía J. Carcelén, de la Ribeira Sacra: tinto 100% Mencía, 13% vol. Paga con tarjeta o pide por WhatsApp. Envío a España.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://jcarcelenvinosyaceites.es/vino">
@@ -35,8 +35,11 @@
 </fieldset>
 <div class="cant"><label for="cantidad">Cantidad</label><span><button type="button" id="menos" aria-label="Quitar uno">−</button><input id="cantidad" type="number" inputmode="numeric" min="1" max="120" value="1"><button type="button" id="mas" aria-label="Añadir uno">+</button></span></div>
 <dl class="cuenta" aria-live="polite"><div><dt>Vino</dt><dd id="t-vino">10 €</dd></div><div><dt>Envío</dt><dd id="t-envio">5 €</dd></div><div class="total"><dt>Total</dt><dd id="t-total">15 €</dd></div></dl>
-<a class="boton" id="pedir" target="_blank" rel="noopener" href="https://wa.me/34661302443?text=Hola%2C%20quiero%20pedir%20Vino%20Menc%C3%ADa%20J.%20Carcel%C3%A9n."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-2.950.77.79-2.880-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.140c-.25-.12-1.460-.72-1.680-.8-.23-.08-.39-.12-.56.13-.16.24-.63.8-.78.960-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.43.25-.4.720-1.340.08-.16.04-.3-.02-.42l-.76-1.830c-.2-.48-.4-.41-.56-.42h-.47c-.16 0-.43.06-.65.3-.23.25-.86.840-.86 2.050 0 1.200.88 2.370 1 2.530.12.17 1.730 2.640 4.200 3.700 1.560.67 2.170.73 2.950.61.47-.07 1.460-.6 1.670-1.170.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.28Z"/></svg>Pedir por WhatsApp</a>
-<p class="nota">Se abrirá WhatsApp con el pedido ya escrito. Acordamos contigo el pago y la entrega antes de cobrarte nada. Solo para mayores de 18 años. <a href="condiciones.html">Condiciones de compra</a></p>
+<p class="consejo" id="mejor-caja" hidden>Te sale mejor la caja de 12 botellas, por <span data-dato="caja">85,95 €</span>. <button type="button" id="elegir-caja">Elegir la caja</button></p>
+<a class="boton" id="pagar" href="https://buy.stripe.com/cNi7sM8KpbGi95K6QL3gk00">Pagar con tarjeta</a>
+<p class="consejo" id="aviso-cantidad" hidden></p>
+<a class="boton claro" id="pedir" target="_blank" rel="noopener" href="https://wa.me/34661302443?text=Hola%2C%20quiero%20pedir%20Vino%20Menc%C3%ADa%20J.%20Carcel%C3%A9n."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.200 8.200 0 0 1-4.200-1.150l-.3-.18-2.950.77.79-2.880-.2-.3A8.200 8.200 0 1 1 12 20.200Zm4.500-6.140c-.25-.12-1.460-.72-1.680-.8-.23-.08-.39-.12-.56.13-.16.24-.63.8-.78.960-.14.16-.28.18-.53.06a6.700 6.700 0 0 1-3.350-2.930c-.25-.43.25-.4.720-1.340.08-.16.04-.3-.02-.42l-.76-1.830c-.2-.48-.4-.41-.56-.42h-.47c-.16 0-.43.06-.65.3-.23.25-.86.840-.86 2.050 0 1.200.88 2.370 1 2.530.12.17 1.730 2.640 4.200 3.700 1.560.67 2.170.73 2.950.61.47-.07 1.460-.6 1.670-1.170.2-.58.2-1.070.14-1.180-.06-.1-.22-.16-.47-.28Z"/></svg>Pedir por WhatsApp</a>
+<p class="nota">El pago con tarjeta se hace en la página segura de Stripe. Si prefieres WhatsApp, se abrirá con el pedido ya escrito y acordaremos contigo el pago y la entrega. Solo enviamos a España y a mayores de 18 años. <a href="condiciones.html">Condiciones de compra</a></p>
 </form></div>
 </div></section>
 <section class="banda clara"><div class="ancho dos" style="align-items:start">
