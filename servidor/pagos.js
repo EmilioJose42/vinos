@@ -62,6 +62,9 @@ async function pagar(request, env, url) {
     "metadata[formato]": formato,
     "metadata[cantidad]": cantidad
   };
+  // Casilla para códigos de descuento: solo en la caja
+  if (formato === "caja") campos["allow_promotion_codes"] = "true";
+
   let r = await crearPago(env, { ...campos, "automatic_tax[enabled]": "true" });
   // Si el cálculo de IVA de Stripe no está disponible, se cobra lo mismo sin desglosarlo.
   if (!r.ok && /tax/i.test((r.datos.error?.param || "") + (r.datos.error?.message || ""))) {
